@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#12110F">
+  <title>{{ site.title }}</title>
+  <meta name="description" content="{{ page.description | default: site.description }}">
+  <link rel="icon" type="image/png" sizes="32x32" href="{{ site.baseurl }}/assets/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="180x180" href="{{ site.baseurl }}/assets/favicon-180.png">
+  <link rel="apple-touch-icon" href="{{ site.baseurl }}/assets/favicon-180.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,300;0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ site.baseurl }}/assets/css/style.css?v={{ site.time | date: '%s' }}">
+</head>
+<body class="page-home">
+
+  <!-- Top-aligned dotless EMRI Waveform Table of Contents (0% -> 100% brass-to-copper fill) -->
+  <nav class="wave-nav-shell" aria-label="Section navigation">
+    <div class="wave-nav-inner">
+      <div class="wave-track">
+        <svg id="nav-emri-svg" class="wave-svg" viewBox="0 0 1000 34" preserveAspectRatio="none" aria-hidden="true"></svg>
+        <div class="wave-labels">
+          <a href="#home" data-node="home" class="wave-node is-active"><span class="node-lbl">Home</span></a>
+          <a href="#about" data-node="about" class="wave-node"><span class="node-lbl">About</span></a>
+          <a href="#research" data-node="research" class="wave-node"><span class="node-lbl">Research</span></a>
+          <a href="#publications" data-node="publications" class="wave-node"><span class="node-lbl"><span class="lbl-full">Publications</span><span class="lbl-short">Pubs</span></span></a>
+          <a href="#beyond" data-node="beyond" class="wave-node"><span class="node-lbl">Beyond</span></a>
+          <a href="#more" data-node="more" class="wave-node"><span class="node-lbl">Contact</span></a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    {{ content }}
+  </main>
+
+  <script>
+    (function () {
+      "use strict";
+
+      // 1. Build pure eccentric relativistic zoom-whirl EMRI waveform (no centerline)
+      (function buildNavWaveform() {
+        var svg = document.getElementById("nav-emri-svg");
+        if (!svg) return;
+        var w = 1000, h = 34, mid = h / 2, N = 1200, e0 = 0.56;
+        var psi = 0.4, phi = 0.0, raw = [], maxAbs = 1e-6;
+        for (var i = 0; i <= N; i++) {
+          var u = i / N;
+          var p = 13.6 - 6.7 * Math.pow(u, 1.35);
+          var e = e0 * (1.0 - 0.36 * u);
+          var invR = (1 + e * Math.cos(psi)) / p;
+          var dpsi = 2.65 * Math.pow(1 + e * Math.cos(psi), 2) / Math.pow(p, 1.5);
+          var dphi = dpsi * (1.0 + 3.4 / (p * (1 - e * e * 0.5)));
+          psi += dpsi;
+          phi += dphi;
+          var amp = Math.pow(invR * 10.0, 1.45);
+          var hPlus = amp * (Math.cos(2 * phi) + 0.42 * e * Math.cos(2 * phi - psi) + 0.25 * e * Math.cos(2 * phi + psi));
+          var fadeIn = Math.min(1, u / 0.04);
+          var plunge = u > 0.92 ? Math.exp(-Math.pow((u - 0.92) / 0.03, 2)) : 1.0;
+          var val = hPlus * fadeIn * plunge;
+          raw.push(val);
+          if (Math.abs(val) > maxAbs) maxAbs = Math.abs(val);
+        }
+        var pts = [], scale = (h * 0.42) / maxAbs;
+        for (var j = 0; j <= N; j++) {
+          pts.push((j === 0 ? "M" : "L") + ((j / N) * w).toFixed(1) + "," + (mid - raw[j] * scale).toFixed(1));
+        }
+        var pathD = pts.join(" ");
+        svg.innerHTML =
+          '<defs>' +
+            '<linearGradient id="waveProgGrad" x1="0%" y1="0%" x2="100%" y2="0%">' +
+              '<stop offset="0%" stop-color="#D6B46C"/>' +
+              '<stop offset="62%" stop-color="#C96E4B"/>' +
+              '<stop offset="100%" stop-color="#E4845C"/>' +
+            '</linearGradient>' +
+            '<clipPath id="waveProgClip">' +
+              '<rect id="waveProgRect" x="0" y="0" width="0" height="' + h + '"/>' +
+            '</clipPath>' +
+          '</defs>' +
+          '<path d="' + pathD + '" fill="none" stroke="#ECE6DA" stroke-opacity="0.26" stroke-width="1.15"/>' +
+          '<path d="' + pathD + '" fill="none" stroke="url(#waveProgGrad)" stroke-width="1.65" clip-path="url(#waveProgClip)"/>';
+      })();
+
+      // 2. Sync waveform 0% -> 100% progress + active section highlight
+      var order = ["home", "about", "research", "publications", "beyond", "more"];
+      var sections = order.map(function (id) { return document.getElementById(id); });
+      var nodes = Array.prototype.slice.call(document.querySelectorAll(".wave-node"));
+
+      function updateWaveformNav() {
+        var vh = window.innerHeight || 800;
+        var scrollY = window.scrollY || document.documentElement.scrollTop || 0;
+        var maxScroll = Math.max(1, document.documentElement.scrollHeight - vh);
+        var frac = Math.max(0, Math.min(1, scrollY / maxScroll));
+
+        var rect = document.getElementById("waveProgRect");
+        if (rect) rect.setAttribute("width", (frac * 1000).toFixed(1));
+
+        var activeIdx = 0;
+        sections.forEach(function (sec, idx) {
+          if (!sec) return;
+          if (sec.getBoundingClientRect().top <= vh * 0.36) activeIdx = idx;
+        });
+        if (frac > 0.97) activeIdx = order.length - 1;
+
+        nodes.forEach(function (n, idx) {
+          n.classList.toggle("is-active", idx === activeIdx);
+          n.classList.toggle("is-passed", idx < activeIdx);
+        });
+      }
+
+      // 3. Gentle cancelable magnetic section-margin snap (desktop wheel only, top-level sections)
+      var reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      var magnetTimer = null, magnetRaf = null, isTouch = false;
+
+      function cancelMagnet() {
+        clearTimeout(magnetTimer);
+        if (magnetRaf) { cancelAnimationFrame(magnetRaf); magnetRaf = null; }
+      }
+
+      function animateScrollTo(targetY, duration) {
+        cancelMagnet();
+        if (reducedMotion) {
+          window.scrollTo(0, targetY);
+          updateWaveformNav();
+          return;
+        }
+        var startY = window.scrollY || document.documentElement.scrollTop || 0;
+        var diff = targetY - startY;
+        if (Math.abs(diff) < 3) return;
+        var t0 = performance.now();
+        function step(now) {
+          var p = Math.min(1, (now - t0) / duration);
+          var ease = 1 - Math.pow(1 - p, 3);
+          window.scrollTo(0, startY + diff * ease);
+          updateWaveformNav();
+          if (p < 1) magnetRaf = requestAnimationFrame(step);
+          else magnetRaf = null;
+        }
+        magnetRaf = requestAnimationFrame(step);
+      }
+
+      ["wheel", "touchstart", "pointerdown", "keydown"].forEach(function (ev) {
+        window.addEventListener(ev, function () {
+          if (ev === "touchstart") isTouch = true;
+          cancelMagnet();
+        }, { passive: true });
+      });
+
+      window.addEventListener("scroll", function () {
+        updateWaveformNav();
+        if (reducedMotion || isTouch || magnetRaf) return;
+        clearTimeout(magnetTimer);
+        magnetTimer = setTimeout(function () {
+          var vh = window.innerHeight || 800;
+          var curY = window.scrollY || document.documentElement.scrollTop || 0;
+          var bestDelta = Infinity, bestTargetY = null;
+          sections.forEach(function (sec) {
+            if (!sec) return;
+            var padTop = sec.id === "home" ? 0 : 76;
+            var delta = sec.getBoundingClientRect().top - padTop;
+            if (Math.abs(delta) < Math.abs(bestDelta)) {
+              bestDelta = delta;
+              bestTargetY = Math.max(0, curY + delta);
+            }
+          });
+          if (bestTargetY !== null && Math.abs(bestDelta) > 5 && Math.abs(bestDelta) < vh * 0.20) {
+            animateScrollTo(bestTargetY, 340);
+          }
+        }, 170);
+      }, { passive: true });
+
+      // Smooth anchor scrolling & Back to top
+      document.querySelectorAll('a[href^="#"]').forEach(function (a) {
+        a.addEventListener("click", function (e) {
+          var id = a.getAttribute("href").slice(1);
+          var el = document.getElementById(id);
+          if (!el) return;
+          e.preventDefault();
+          var pad = id === "home" ? 0 : 76;
+          var curY = window.scrollY || document.documentElement.scrollTop || 0;
+          animateScrollTo(Math.max(0, curY + el.getBoundingClientRect().top - pad), 480);
+          if (history.replaceState) history.replaceState(null, "", "#" + id);
+        });
+      });
+
+      var topBtn = document.getElementById("scroll-top-btn");
+      if (topBtn) {
+        topBtn.addEventListener("click", function () {
+          animateScrollTo(0, 560);
+          if (history.replaceState) history.replaceState(null, "", location.pathname);
+        });
+      }
+
+      // Open external links in a new tab
+      document.querySelectorAll("main a[href^='http']").forEach(function (a) {
+        if (a.hostname !== location.hostname && !a.hasAttribute("target")) {
+          a.target = "_blank";
+          a.rel = "noopener noreferrer";
+        }
+      });
+
+      window.addEventListener("resize", updateWaveformNav, { passive: true });
+      updateWaveformNav();
+    })();
+  </script>
+</body>
+</html>

@@ -4,47 +4,105 @@ permalink: /research/
 mathjax: true
 ---
 
-<h1 class="page-title">Research</h1>
-<p class="page-lede">An overview of the main themes of my research. For details, see the <a href="{{ site.baseurl }}/publications/">papers</a>.</p>
-
-<div class="card" markdown="1">
-
-<figure>
-  <img class="research-img" src="{{ site.baseurl }}/assets/LISA.jpg" alt="Line drawing of the LISA constellation" loading="lazy">
-  <figcaption>The space-based gravitational-wave observatory LISA. Image: <a href="https://www.esa.int/ESA_Multimedia/Images/2002/02/LISA_Laser_Interferometer_Space_Antenna_line_drawing">ESA</a>.</figcaption>
-</figure>
-
-I work on data analysis for the Laser Interferometer Space Antenna ([LISA](https://www.lisamission.org/)), which is scheduled to launch in the mid-2030s ([ESA](https://www.esa.int/Science_Exploration/Space_Science/LISA/Capturing_the_ripples_of_spacetime_LISA_gets_go-ahead)). LISA will detect gravitational waves from galactic binaries, from mergers of massive black holes, and from extreme-mass-ratio inspirals (EMRIs). In an EMRI, a stellar-mass compact object spirals into a massive black hole ([LISA Definition Study Report](https://arxiv.org/abs/2402.07571)).
-
-<figure>
-  <div class="video-container">
-    <iframe src="https://www.youtube-nocookie.com/embed/WPvkzSvgHvc" title="Animation of an extreme-mass-ratio inspiral" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe>
+<div class="page-head">
+  <div class="page-head-left">
+    <h1>Research</h1>
+    <span class="ph-sub">Gravitational-wave data analysis across current &amp; future detectors</span>
   </div>
-  <figcaption>Animation of a late-stage EMRI. Credit: <a href="https://www.youtube.com/watch?v=WPvkzSvgHvc">Steve Drasco, AEI Potsdam</a>.</figcaption>
-</figure>
+  <a href="{{ site.baseurl }}/publications/" class="section-more">See all papers <span>→</span></a>
+</div>
 
-EMRI signals stay in the LISA band for months to years and complete $$\sim 10^5$$ orbital cycles. That lets us map the spacetime around massive black holes and test General Relativity (GR) very precisely. Their long inspirals also make them sensitive to small perturbations, such as torques from an accretion disk or deviations from GR.
+<nav class="jump-bar" aria-label="On this page">
+  <a href="#res-intro">Overview &amp; GWSky</a>
+  <a href="#res-bias">Systematic Biases &amp; SPLIT</a>
+  <a href="#res-qpe">Multimessenger EMRIs &amp; QPEs</a>
+  <a href="#res-code">Waveforms &amp; Open Software</a>
+</nav>
 
-This sensitivity is both an opportunity and a challenge. Leaving such "beyond-vacuum-GR" effects out of the analysis can badly bias the inferred source parameters, while including several at once introduces strong correlations between them. A large part of my work is developing inference methods that measure these effects reliably and cheaply, for single sources and across a population, and that stay robust when the waveform models or the data are imperfect.
+<div class="essay-col">
+
+  <section id="res-intro" class="essay-section">
+    <p>My research develops statistical and machine-learning inference methods for current and future gravitational-wave observatories — from ground-based networks to the space-based <a href="https://www.lisamission.org/" class="obs-link">Laser Interferometer Space Antenna (LISA)</a> — as part of the ERC project <a href="https://gwsky.org" class="obs-link">GWSky</a> at the Albert Einstein Institute in Potsdam.</p>
+
+    <p>A major focus of my work is <strong>extreme-mass-ratio inspirals (EMRIs)</strong>, where a stellar-mass compact object spirals into a massive black hole (<a href="https://arxiv.org/abs/2402.07571" class="obs-link-brass">LISA Definition Study Report</a>). EMRI signals remain in the LISA band for months to years and complete \(\sim 10^5\) orbital cycles, letting us map the spacetime around massive black holes and test General Relativity with extraordinary precision.</p>
+
+    <figure class="plate-block">
+      <div class="plate-head"><span>Media 01 · Late-stage EMRI animation</span><span>Steve Drasco, AEI Potsdam</span></div>
+      <div class="video-container">
+        <iframe src="https://www.youtube-nocookie.com/embed/WPvkzSvgHvc" title="Animation of an extreme-mass-ratio inspiral" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe>
+      </div>
+      <figcaption class="plate-caption">Animation of a late-stage extreme-mass-ratio inspiral. Credit: <a href="https://www.youtube.com/watch?v=WPvkzSvgHvc" class="obs-link-brass">Steve Drasco, AEI Potsdam</a>.</figcaption>
+    </figure>
+  </section>
+
+  <section id="res-bias" class="essay-section">
+    <h2>Systematic Biases &amp; Robust Inference</h2>
+
+    <figure class="plate-block">
+      <div class="plate-head"><span>Fig. 1 · Bias-Corrected Importance Sampling</span><a href="https://arxiv.org/abs/2503.01120" class="obs-link-brass">arXiv:2503.01120 ↗</a></div>
+      <img src="{{ site.baseurl }}/assets/graded/bias-desktop.png" width="1200" height="600" alt="Waveform manifold projection and bias-corrected importance sampling ladder" loading="lazy">
+      <figcaption class="plate-caption">Left: a vacuum-GR fit lands biased on \(\varphi_0\) away from the true signal \(h(\psi_s, \varphi_s)\). Right: importance sampling along shifted manifolds \(\varphi_0 \to \varphi_4\) recovers unbiased beyond-GR and environmental parameters cheaply (<a href="https://arxiv.org/abs/2503.01120" class="obs-link-brass">Kejriwal et al. 2025</a>).</figcaption>
+    </figure>
+
+    <p>The extreme phase sensitivity of long gravitational-wave inspirals is both an opportunity and a challenge. Leaving subtle “beyond-vacuum-GR” perturbations — such as torques from an accretion disk or deviations from General Relativity — out of the analysis can badly bias the inferred source parameters, while modeling several effects simultaneously introduces strong correlations between them (<a href="https://arxiv.org/abs/2312.13028" class="obs-link-brass">Kejriwal et al. 2024</a>).</p>
+
+    <p>A large part of my work is developing inference methods that measure these effects reliably and cheaply, for single sources and across populations (<a href="https://arxiv.org/abs/2510.17398" class="obs-link-brass">Kejriwal et al. 2025</a>), and that remain robust when waveform models or detector data are imperfect — including loosely-coherent segmented inference (<a href="https://arxiv.org/abs/2606.13728" class="obs-link-brass">SPLIT, Kejriwal 2026</a>).</p>
+  </section>
+
+  <section id="res-qpe" class="essay-section">
+    <h2>Multimessenger EMRIs &amp; Quasi-Periodic Eruptions</h2>
+
+    <figure class="plate-block">
+      <div class="plate-head"><span>Fig. 2 · Disk-piercing EMRI &amp; eRO-QPE2 light curve</span><a href="https://arxiv.org/abs/2404.00941" class="obs-link-brass">arXiv:2404.00941 ↗</a></div>
+      <div class="plate-diptych-top">
+        <img src="{{ site.baseurl }}/assets/graded/em-dark.png" width="680" height="544" alt="Schematic of an EMRI piercing an accretion disk" loading="lazy">
+        <p class="plate-caption" style="margin-top:0;">An inclined EMRI evolving inside a matter-rich accretion disk (from <a href="https://arxiv.org/abs/2404.00941" class="obs-link-brass">Kejriwal et al. 2024</a>, courtesy of Vojtěch Witzany). Repeated disk crossings can drive hour-scale soft X-ray flares like those observed in eRO-QPE2 below (August 2020 XMM-Newton observation, from <a href="https://arxiv.org/abs/2411.00289" class="obs-link-brass">Pasham, Kejriwal et al. 2024</a>, courtesy of Dheeraj R. Pasham).</p>
+      </div>
+      <img src="{{ site.baseurl }}/assets/graded/qpe-dark.png" width="1200" height="474" alt="X-ray light curve of eRO-QPE2" loading="lazy">
+    </figure>
+
+    <p>Quasi-periodic eruptions (QPEs) are repeating soft X-ray flares with periods of hours (\(\sim 10^{-4}\) Hz) that are emerging as possible electromagnetic counterparts of EMRIs embedded in accretion disks; see e.g. <a href="https://arxiv.org/abs/2303.16231" class="obs-link-brass">Linial &amp; Metzger (2023)</a>. We studied the prospect of observing the same EMRI in X-rays and in gravitational waves (<a href="https://arxiv.org/abs/2404.00941" class="obs-link-brass">Kejriwal et al. 2024</a>), and analyzed the quasi-periodic oscillation source RE J1034+396, which may host an orbiting compact object of \(\approx 47\,M_\odot\) with a \(\approx 25\%\) chance of detection by LISA.</p>
+
+    <p>QPE flare timings can also directly constrain the parameters of the EMRI and of the massive black hole (<a href="https://iopscience.iop.org/article/10.3847/1538-4357/ae003b" class="obs-link-brass">Chakraborty et al. 2025</a>).</p>
+  </section>
+
+  <section id="res-code" class="essay-section">
+    <h2>Waveforms &amp; Open Software</h2>
+
+    <figure class="plate-block">
+      <div class="plate-head"><span>Fig. 3 · StableEMRIFisher (4×4 sub-corner · click to view full 14D plot)</span><a href="https://github.com/perturber/StableEMRIFisher" class="obs-link-brass">GitHub ↗</a></div>
+      <img id="sef-preview" class="plate-zoomable" src="{{ site.baseurl }}/assets/graded/sef-crop-dark.png" width="720" height="706" alt="4x4 MCMC vs Fisher Matrix posterior corner plot" loading="lazy" style="max-height:420px;margin:0 auto;">
+      <figcaption class="plate-caption" style="text-align:center;">
+        <span class="swatch" style="border-color:var(--steel)"></span>MCMC
+        <span class="swatch" style="border-color:var(--copper);margin-left:10px"></span>Fisher · Fast GPU parameter-estimation forecasts built on <em>FastEMRIWaveforms</em>.
+      </figcaption>
+    </figure>
+
+    <p>High-precision EMRI parameter estimation and population forecasting depend on fast, numerically reliable waveform derivatives across a 14-dimensional parameter space. I am a core developer of <a href="https://github.com/perturber/StableEMRIFisher" class="obs-link">StableEMRIFisher</a>, a GPU-accelerated Python package for computing stable waveform derivatives and Fisher information matrices that closely track full MCMC posteriors at a fraction of the computational cost.</p>
+
+    <p>I also contribute to <a href="https://github.com/BlackHolePerturbationToolkit/FastEMRIWaveforms" class="obs-link">FastEMRIWaveforms</a> within the Black Hole Perturbation Toolkit and work on open data-analysis infrastructure as a core member of the LISA Consortium and full member of the LISA Distributed Data Processing Centre.</p>
+  </section>
 
 </div>
 
-<div class="card" markdown="1">
-
-## Electromagnetic counterparts of EMRIs
-
-<figure>
-  <img class="research-img" src="{{ site.baseurl }}/assets/EMcounterpart.png" alt="Schematic of an EMRI in an accretion disk" loading="lazy">
-  <figcaption>An EMRI evolving in a matter-rich environment (yellow disk). From <a href="https://arxiv.org/abs/2404.00941">Kejriwal et al. (2024)</a>, courtesy of Vojtěch Witzany.</figcaption>
-</figure>
-
-Quasi-periodic eruptions (QPEs) are repeating soft X-ray flares with periods of hours ($$\sim 10^{-4}$$ Hz). They are emerging as possible electromagnetic counterparts of EMRIs embedded in accretion disks; see e.g. [Linial & Metzger (2023)](https://arxiv.org/abs/2303.16231). We studied the prospect of observing the same EMRI in X-rays and in gravitational waves ([Kejriwal et al. 2024](https://arxiv.org/abs/2404.00941)). We also analyzed the quasi-periodic oscillation source RE J1034+396, which may host an orbiting compact object of $$\approx 47\,M_\odot$$ and has a $$\approx 25\%$$ chance of being detected by LISA.
-
-<figure>
-  <img class="research-img" src="{{ site.baseurl }}/assets/QPE.png" alt="X-ray light curve of eRO-QPE2" loading="lazy">
-  <figcaption>X-ray light curve from the August 2020 observation of the QPE source eRO-QPE2. From <a href="https://arxiv.org/abs/2411.00289">Pasham, Kejriwal et al. (2024)</a>, courtesy of Dheeraj R. Pasham.</figcaption>
-</figure>
-
-QPE timings can also constrain the parameters of the EMRI and of the massive black hole ([Chakraborty et al. 2025](https://iopscience.iop.org/article/10.3847/1538-4357/ae003b)).
-
+<div class="lightbox" id="sef-lightbox" role="dialog" aria-modal="true" aria-label="Full 14D StableEMRIFisher corner plot">
+  <button type="button" class="lb-btn lb-close" id="sef-close" aria-label="Close">✕</button>
+  <figure class="lightbox-figure">
+    <img src="{{ site.baseurl }}/assets/SEF.png" alt="Full 14-parameter MCMC vs Fisher Matrix corner plot" style="background:#F3EFE8;padding:12px;">
+    <figcaption>Full 14-parameter EMRI Fisher Matrix vs. MCMC comparison from StableEMRIFisher.</figcaption>
+  </figure>
 </div>
+
+<script>
+(function () {
+  var trigger = document.getElementById("sef-preview");
+  var box = document.getElementById("sef-lightbox");
+  var closeBtn = document.getElementById("sef-close");
+  if (!trigger || !box) return;
+  function close() { box.classList.remove("open"); document.body.classList.remove("lightbox-open"); }
+  trigger.addEventListener("click", function () { box.classList.add("open"); document.body.classList.add("lightbox-open"); });
+  if (closeBtn) closeBtn.addEventListener("click", close);
+  box.addEventListener("click", function (e) { if (e.target === box) close(); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && box.classList.contains("open")) close(); });
+})();
+</script>
