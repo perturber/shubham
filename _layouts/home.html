@@ -204,15 +204,11 @@
         }
       });
 
-      // 4. Delayed idle scroll/swipe hint — fades in only after 3s with no interaction, dismissed forever on first scroll/swipe
+      // 4. Delayed idle scroll/swipe hint — fades in after 3s with no interaction, dismissed permanently once scrolled/swiped
       (function initIdleHeroHint() {
         var hints = Array.prototype.slice.call(document.querySelectorAll(".hero-idle-hint"));
         if (!hints.length) return;
-        var dismissed = false;
-        try {
-          if (sessionStorage.getItem("heroHintDismissed") === "1") dismissed = true;
-        } catch (e) {}
-        if ((window.scrollY || document.documentElement.scrollTop || 0) > 8) dismissed = true;
+        var dismissed = (window.scrollY || document.documentElement.scrollTop || 0) > 8;
         if (dismissed) {
           hints.forEach(function (h) { h.classList.add("is-dismissed"); });
           return;
@@ -227,23 +223,29 @@
           if (dismissed) return;
           dismissed = true;
           clearTimeout(timer);
-          try { sessionStorage.setItem("heroHintDismissed", "1"); } catch (e) {}
           hints.forEach(function (h) {
             h.classList.remove("is-visible");
             h.classList.add("is-dismissed");
           });
-          ["touchstart", "touchmove", "wheel", "scroll", "keydown", "pointerdown"].forEach(function (ev) {
+          ["touchmove", "wheel", "scroll", "keydown"].forEach(function (ev) {
             window.removeEventListener(ev, onInteract);
           });
         }
 
         function onInteract(e) {
           if (e.type === "scroll" && (window.scrollY || document.documentElement.scrollTop || 0) <= 4) return;
+          if (e.type === "keydown") {
+            if (e.metaKey || e.ctrlKey || e.altKey) return;
+            if (["ArrowDown", "PageDown", " ", "Spacebar"].indexOf(e.key) === -1) return;
+          }
           dismissForever();
         }
 
-        ["touchstart", "touchmove", "wheel", "scroll", "keydown", "pointerdown"].forEach(function (ev) {
+        ["touchmove", "wheel", "scroll", "keydown"].forEach(function (ev) {
           window.addEventListener(ev, onInteract, { passive: true });
+        });
+        hints.forEach(function (h) {
+          h.addEventListener("click", dismissForever);
         });
       })();
 
