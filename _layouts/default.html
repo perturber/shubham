@@ -25,7 +25,7 @@
 </head>
 <body class="page-sub">
 
-  <header class="sub-nav-shell">
+  <header class="sub-nav-shell" id="sub-nav-shell">
     <div class="sub-nav-inner">
       <a class="brand-home" href="{{ site.baseurl }}/">
         <span>Shubham Kejriwal</span>
@@ -42,6 +42,24 @@
       <div class="sub-nav-mobile-actions">
         <a href="{{ site.baseurl }}/assets/Shubham_Kejriwal_CV.pdf" target="_blank" rel="noopener" class="nav-brass">CV ↗</a>
         <button type="button" id="menu-open" class="menu-trigger" aria-expanded="false" aria-controls="mobile-overlay">Menu</button>
+      </div>
+    </div>
+
+    <div class="sub-nav-dock" id="sub-nav-dock" aria-hidden="true">
+      <div class="sub-nav-dock-inner">
+        <nav class="dock-links" id="dock-links" aria-label="On this page"></nav>
+        <div class="dock-mobile">
+          <button type="button" class="dock-mobile-toggle" id="dock-mobile-toggle" aria-expanded="false" aria-controls="dock-mobile-tray">
+            <span class="dock-current-wrap">
+              <span class="dock-current-prefix">On this page</span>
+              <span class="dock-current-label" id="dock-current-label"></span>
+            </span>
+            <span class="dock-chevron" aria-hidden="true">▾</span>
+          </button>
+          <div class="dock-mobile-tray" id="dock-mobile-tray">
+            <nav class="dock-mobile-tray-inner" id="dock-mobile-links" aria-label="On this page"></nav>
+          </div>
+        </div>
       </div>
     </div>
   </header>
@@ -101,6 +119,7 @@
       }
       if (openBtn && overlay) {
         openBtn.addEventListener("click", function () {
+          closeMobileTray();
           overlay.classList.add("open");
           overlay.setAttribute("aria-hidden", "false");
           openBtn.setAttribute("aria-expanded", "true");
@@ -113,58 +132,122 @@
       if (closeBtn) closeBtn.addEventListener("click", closeMenu);
       document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeMenu(); });
 
-      // Sticky "On this page" jump bar docking + active section highlight
-      var subNav = document.querySelector(".sub-nav-shell");
+      // Unified header dock ("On this page" — Desktop Option A + Mobile Option 1)
+      var subNav = document.getElementById("sub-nav-shell");
       var jumpBar = document.querySelector(".jump-bar");
-      var jumpLinks = jumpBar ? Array.prototype.slice.call(jumpBar.querySelectorAll('a[href^="#"]')) : [];
-      var jumpTargets = jumpLinks.map(function (a) {
-        return { link: a, el: document.getElementById(a.getAttribute("href").slice(1)) };
-      }).filter(function (item) { return !!item.el; });
+      var dock = document.getElementById("sub-nav-dock");
+      var dockLinksEl = document.getElementById("dock-links");
+      var mobileToggle = document.getElementById("dock-mobile-toggle");
+      var mobileLabel = document.getElementById("dock-current-label");
+      var mobileTray = document.getElementById("dock-mobile-tray");
+      var mobileLinksEl = document.getElementById("dock-mobile-links");
 
-      function getTopOffset() {
-        var navH = subNav ? subNav.getBoundingClientRect().height : 58;
-        var jumpH = jumpBar ? jumpBar.getBoundingClientRect().height : 0;
-        return navH + (jumpBar ? jumpH + 14 : 24);
+      var jumpItems = [];
+      if (jumpBar && dock && dockLinksEl && mobileLinksEl) {
+        dock.classList.add("is-enabled");
+        Array.prototype.slice.call(jumpBar.querySelectorAll('a[href^="#"]')).forEach(function (srcLink) {
+          var id = srcLink.getAttribute("href").slice(1);
+          var el = document.getElementById(id);
+          if (!el) return;
+
+          var dLink = document.createElement("a");
+          dLink.href = "#" + id;
+          dLink.textContent = srcLink.textContent;
+          dockLinksEl.appendChild(dLink);
+
+          var mLink = document.createElement("a");
+          mLink.href = "#" + id;
+          mLink.textContent = srcLink.textContent;
+          mobileLinksEl.appendChild(mLink);
+
+          jumpItems.push({ id: id, el: el, label: srcLink.textContent, links: [srcLink, dLink, mLink] });
+        });
       }
 
-      function syncJumpBar() {
-        if (!jumpBar) return;
-        var navH = subNav ? Math.round(subNav.getBoundingClientRect().height) : 58;
-        var dockTop = Math.max(44, navH - 6);
-        jumpBar.style.top = dockTop + "px";
-        var rect = jumpBar.getBoundingClientRect();
-        var isStuck = rect.top <= dockTop + 2 && (window.scrollY || document.documentElement.scrollTop || 0) > 20;
-        jumpBar.classList.toggle("is-stuck", isStuck);
+      function closeMobileTray() {
+        if (!mobileTray || !mobileToggle) return;
+        mobileTray.classList.remove("open");
+        mobileToggle.setAttribute("aria-expanded", "false");
+        if (subNav) subNav.classList.remove("tray-open");
+      }
 
-        if (jumpTargets.length) {
-          var cutoff = dockTop + rect.height + 48;
+      if (mobileToggle && mobileTray) {
+        mobileToggle.addEventListener("click", function (e) {
+          var willOpen = !mobileTray.classList.contains("open");
+          mobileTray.classList.toggle("open", willOpen);
+          mobileToggle.setAttribute("aria-expanded", willOpen ? "true" : "false");
+          if (subNav) subNav.classList.toggle("tray-open", willOpen);
+          if (e.detail > 0) mobileToggle.blur();
+        });
+        document.addEventListener("click", function (e) {
+          if (mobileTray.classList.contains("open") && subNav && !subNav.contains(e.target)) {
+            closeMobileTray();
+          }
+        });
+        document.addEventListener("keydown", function (e) {
+          if (e.key === "Escape") closeMobileTray();
+        });
+      }
+
+      function getAnchorClearance() {
+        if (!subNav) return 96;
+        if (jumpItems.length) {
+          var baseRow = subNav.querySelector(".sub-nav-inner");
+          var baseH = baseRow ? baseRow.getBoundingClientRect().height : 28;
+          // Collapsed unified header height: top pad + row 1 + hairline + row 2 + bottom pad
+          return Math.round(baseH + 86);
+        }
+        return Math.round(subNav.getBoundingClientRect().height + 20);
+      }
+
+      function syncUnifiedDock() {
+        if (!jumpBar || !dock || !subNav) return;
+        var baseRow = subNav.querySelector(".sub-nav-inner");
+        var triggerY = baseRow ? baseRow.getBoundingClientRect().bottom + 14 : 64;
+        var showDock = jumpBar.getBoundingClientRect().bottom <= triggerY;
+
+        dock.classList.toggle("is-visible", showDock);
+        dock.setAttribute("aria-hidden", showDock ? "false" : "true");
+        subNav.classList.toggle("has-dock", showDock);
+        if (!showDock) closeMobileTray();
+
+        if (jumpItems.length) {
+          var cutoff = getAnchorClearance() + 44;
           var activeIdx = 0;
-          jumpTargets.forEach(function (item, idx) {
+          jumpItems.forEach(function (item, idx) {
             if (item.el.getBoundingClientRect().top <= cutoff) activeIdx = idx;
           });
           var scrollY = window.scrollY || document.documentElement.scrollTop || 0;
           if (scrollY + window.innerHeight >= document.documentElement.scrollHeight - 24) {
-            activeIdx = jumpTargets.length - 1;
+            activeIdx = jumpItems.length - 1;
           }
-          jumpTargets.forEach(function (item, idx) {
-            item.link.classList.toggle("is-active", idx === activeIdx);
+          jumpItems.forEach(function (item, idx) {
+            item.links.forEach(function (lnk) {
+              lnk.classList.toggle("is-active", idx === activeIdx);
+            });
           });
+          if (mobileLabel && jumpItems[activeIdx]) {
+            mobileLabel.textContent = jumpItems[activeIdx].label;
+          }
         }
       }
-      if (jumpBar) {
-        window.addEventListener("scroll", syncJumpBar, { passive: true });
-        window.addEventListener("resize", syncJumpBar, { passive: true });
-        syncJumpBar();
+
+      if (jumpBar && jumpItems.length) {
+        window.addEventListener("scroll", syncUnifiedDock, { passive: true });
+        window.addEventListener("resize", syncUnifiedDock, { passive: true });
+        syncUnifiedDock();
       }
 
-      // Smooth in-page anchor jumps with top-bar + docked jump-bar clearance
-      document.querySelectorAll('main a[href^="#"]').forEach(function (a) {
+      // Smooth in-page anchor jumps (in-page links + unified header dock links)
+      document.querySelectorAll('main a[href^="#"], #sub-nav-dock a[href^="#"]').forEach(function (a) {
         a.addEventListener("click", function (e) {
           var id = a.getAttribute("href").slice(1);
           var el = document.getElementById(id);
           if (!el) return;
           e.preventDefault();
-          var y = (window.scrollY || document.documentElement.scrollTop || 0) + el.getBoundingClientRect().top - getTopOffset();
+          closeMobileTray();
+          if (e.detail > 0) a.blur();
+          var y = (window.scrollY || document.documentElement.scrollTop || 0) + el.getBoundingClientRect().top - getAnchorClearance();
           window.scrollTo({ top: Math.max(0, y), behavior: "smooth" });
           if (history.replaceState) history.replaceState(null, "", "#" + id);
         });

@@ -671,30 +671,58 @@ a:focus-visible, button:focus-visible { outline: 1px solid var(--brass); outline
    STANDALONE PAGES — UNIFIED FEATHERED TOP NAV & LAYOUT
    ========================================================================== */
 .sub-nav-shell {
-  position: sticky;
+  position: fixed;
   top: 0;
+  left: 0;
+  right: 0;
   z-index: 50;
   isolation: isolate;
   padding: calc(16px + env(safe-area-inset-top)) 24px 20px;
+  transition: padding-bottom 0.24s ease;
+}
+.sub-nav-shell.has-dock {
+  padding-bottom: 14px;
 }
 .sub-nav-shell::before {
   content: "";
   position: absolute;
   inset: 0;
-  bottom: -12px;
+  bottom: -14px;
   z-index: -1;
   pointer-events: none;
   background: linear-gradient(
     to bottom,
     rgba(18, 17, 15, 0.96) 0%,
-    rgba(18, 17, 15, 0.80) 60%,
-    rgba(18, 17, 15, 0.22) 86%,
+    rgba(18, 17, 15, 0.84) 64%,
+    rgba(18, 17, 15, 0.24) 88%,
     transparent 100%
   );
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
-  mask-image: linear-gradient(to bottom, black 68%, transparent 100%);
-  -webkit-mask-image: linear-gradient(to bottom, black 68%, transparent 100%);
+  mask-image: linear-gradient(to bottom, black 70%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, black 70%, transparent 100%);
+}
+.sub-nav-shell.has-dock::before {
+  background: linear-gradient(
+    to bottom,
+    rgba(18, 17, 15, 0.97) 0%,
+    rgba(18, 17, 15, 0.93) 78%,
+    rgba(18, 17, 15, 0.30) 92%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(to bottom, black 82%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, black 82%, transparent 100%);
+}
+.sub-nav-shell.tray-open::before {
+  background: linear-gradient(
+    to bottom,
+    rgba(18, 17, 15, 0.98) 0%,
+    rgba(18, 17, 15, 0.96) 90%,
+    rgba(18, 17, 15, 0.36) 96%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(to bottom, black 91%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, black 91%, transparent 100%);
 }
 .sub-nav-inner {
   max-width: 1000px;
@@ -703,6 +731,142 @@ a:focus-visible, button:focus-visible { outline: 1px solid var(--brass); outline
   align-items: center;
   justify-content: space-between;
   gap: 16px 24px;
+}
+
+/* Unified "On this page" Dock inside top header */
+.sub-nav-dock {
+  display: none;
+  max-width: 1000px;
+  margin: 0 auto;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    grid-template-rows 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.22s ease;
+}
+.sub-nav-dock.is-enabled {
+  display: grid;
+}
+.sub-nav-dock.is-visible {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  pointer-events: auto;
+}
+.sub-nav-dock-inner {
+  overflow: hidden;
+  min-height: 0;
+}
+.dock-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 24px;
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(42, 38, 33, 0.85);
+  font-size: 12.5px;
+}
+.dock-links a {
+  color: var(--muted);
+  text-decoration: none;
+  padding: 2px 0 3px;
+  border-bottom: 1.5px solid transparent;
+  white-space: nowrap;
+  transition: color 0.16s ease, border-color 0.16s ease;
+}
+.dock-links a:hover { color: var(--ink); }
+.dock-links a.is-active {
+  color: var(--ink);
+  font-weight: 500;
+  border-bottom-color: var(--copper);
+}
+
+.dock-mobile {
+  display: none;
+  margin-top: 11px;
+  padding-top: 9px;
+  border-top: 1px solid rgba(42, 38, 33, 0.85);
+}
+.dock-mobile-toggle {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: none;
+  border: 0;
+  padding: 2px 0;
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.dock-current-wrap {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  min-width: 0;
+}
+.dock-current-prefix {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--copper);
+  flex-shrink: 0;
+}
+.dock-current-label {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.dock-chevron {
+  font-size: 12px;
+  color: var(--brass);
+  flex-shrink: 0;
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.dock-mobile-toggle[aria-expanded="true"] .dock-chevron {
+  transform: rotate(180deg);
+}
+.dock-mobile-tray {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows 0.26s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.2s ease;
+}
+.dock-mobile-tray.open {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+.dock-mobile-tray-inner {
+  overflow: hidden;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+.dock-mobile-tray.open .dock-mobile-tray-inner {
+  padding-top: 8px;
+  padding-bottom: 4px;
+}
+.dock-mobile-tray-inner a {
+  display: block;
+  padding: 9px 0;
+  border-top: 1px solid rgba(42, 38, 33, 0.65);
+  font-size: 13.5px;
+  color: var(--muted);
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+.dock-mobile-tray-inner a:hover { color: var(--ink); }
+.dock-mobile-tray-inner a.is-active {
+  color: var(--copper);
+  font-weight: 500;
 }
 .brand-home {
   display: inline-flex;
@@ -826,13 +990,10 @@ a:focus-visible, button:focus-visible { outline: 1px solid var(--brass); outline
   max-width: 1000px;
   width: 100%;
   margin: 0 auto;
-  padding: 28px 24px 80px;
+  padding: calc(88px + env(safe-area-inset-top)) 24px 80px;
 }
-.sub-main > :not(.jump-bar):not(.lightbox) {
+.sub-main > :not(.lightbox) {
   animation: pageReveal 0.44s cubic-bezier(0.22, 1, 0.36, 1) backwards;
-}
-.sub-main > .jump-bar {
-  animation: fadeIn 0.44s ease backwards;
 }
 .sub-footer {
   max-width: 1000px;
@@ -881,50 +1042,20 @@ a:focus-visible, button:focus-visible { outline: 1px solid var(--brass); outline
   color: var(--muted);
 }
 
-/* Horizontal Jump Bar (Research & Talks — docks cleanly below top nav on scroll) */
+/* Horizontal Jump Bar (in-page; hands off seamlessly to unified header dock on scroll) */
 .jump-bar {
-  position: sticky;
-  top: calc(54px + env(safe-area-inset-top));
-  z-index: 45;
-  isolation: isolate;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 6px 24px;
-  margin: -18px -16px 34px;
-  padding: 10px 16px 12px;
+  gap: 8px 24px;
+  margin: -14px 0 40px;
   font-size: 12.5px;
-}
-.jump-bar::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  bottom: -14px;
-  z-index: -1;
-  pointer-events: none;
-  opacity: 0;
-  background: linear-gradient(
-    to bottom,
-    rgba(18, 17, 15, 0.94) 0%,
-    rgba(18, 17, 15, 0.80) 62%,
-    rgba(18, 17, 15, 0.22) 86%,
-    transparent 100%
-  );
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  mask-image: linear-gradient(to bottom, black 68%, transparent 100%);
-  -webkit-mask-image: linear-gradient(to bottom, black 68%, transparent 100%);
-  transition: opacity 0.22s ease;
-}
-.jump-bar.is-stuck::before {
-  opacity: 1;
 }
 .jump-bar a {
   color: var(--muted);
   text-decoration: none;
   padding: 2px 0 3px;
   border-bottom: 1.5px solid transparent;
-  white-space: nowrap;
   transition: color 0.16s ease, border-color 0.16s ease;
 }
 .jump-bar a:hover { color: var(--ink); }
@@ -1288,6 +1419,8 @@ a:focus-visible, button:focus-visible { outline: 1px solid var(--brass); outline
 @media (max-width: 820px) {
   .sub-nav-links { display: none; }
   .sub-nav-mobile-actions { display: flex; }
+  .dock-links { display: none; }
+  .dock-mobile { display: block; }
 
   .about-grid, .res-theme, .about-sub-grid, .contact-grid, .plate-diptych-top, .two-col-lists {
     grid-template-columns: 1fr;
@@ -1318,23 +1451,6 @@ a:focus-visible, button:focus-visible { outline: 1px solid var(--brass); outline
   }
   .hero-scroll-cue {
     align-self: flex-end;
-  }
-  .jump-bar {
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
-    scrollbar-width: none;
-    gap: 18px;
-    margin: -18px -24px 30px;
-    padding: 10px 24px 11px;
-  }
-  .jump-bar::-webkit-scrollbar { display: none; }
-  .jump-bar::before {
-    bottom: 0;
-    background: rgba(18, 17, 15, 0.90);
-    border-bottom: 1px solid var(--rule);
-    mask-image: none;
-    -webkit-mask-image: none;
   }
 
   .profile-links-bar { gap: 4px; }
