@@ -14,23 +14,19 @@ layout: home
       <h1>Shubham Kejriwal</h1>
       <p class="hero-home-role">Postdoctoral Researcher, Albert Einstein Institute, Potsdam</p>
     </div>
-    <a href="#about" class="hero-scroll-cue" aria-label="Scroll down to About">
-      <svg class="hero-scroll-arrow" width="28" height="52" viewBox="0 0 28 52" fill="none" aria-hidden="true">
-        <defs>
-          <linearGradient id="scrollShineGrad" x1="14" y1="2" x2="14" y2="46" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stop-color="#D6B46C" stop-opacity="0.1"/>
-            <stop offset="55%" stop-color="#D6B46C" stop-opacity="0.95"/>
-            <stop offset="100%" stop-color="#C96E4B" stop-opacity="1"/>
-          </linearGradient>
-        </defs>
-        <line x1="14" y1="2" x2="14" y2="44" stroke="rgba(236, 230, 218, 0.34)" stroke-width="1.35" stroke-linecap="round"/>
-        <path d="M5.5 35.5 L14 44.5 L22.5 35.5" stroke="rgba(236, 230, 218, 0.34)" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
-        <line class="arrow-shaft-shine" x1="14" y1="2" x2="14" y2="44" stroke="url(#scrollShineGrad)" stroke-width="1.75" stroke-linecap="round"/>
-        <path class="arrow-tip-shine" d="M5.5 35.5 L14 44.5 L22.5 35.5" stroke="#D6B46C" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
-      </svg>
+    <a href="#about" class="hero-scroll-cue hero-idle-hint" aria-label="Scroll down to About">
+      <span class="scroll-hairline" aria-hidden="true"></span>
       <span class="hero-scroll-lbl">Scroll</span>
     </a>
   </div>
+
+  <a href="#about" class="hero-swipe-cue hero-idle-hint" aria-label="Swipe up to About">
+    <span class="swipe-track" aria-hidden="true">
+      <span class="swipe-chevron"></span>
+      <span class="swipe-dot"></span>
+    </span>
+    <span class="hero-scroll-lbl">Swipe</span>
+  </a>
 </section>
 
 <!-- ABOUT -->
