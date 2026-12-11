@@ -46,7 +46,7 @@
     </div>
   </header>
 
-  <nav class="mobile-overlay" id="mobile-overlay" aria-label="Mobile navigation">
+  <nav class="mobile-overlay" id="mobile-overlay" aria-label="Mobile navigation" aria-hidden="true">
     <button type="button" id="menu-close" class="overlay-close">Close</button>
     <a href="{{ site.baseurl }}/">Home</a>
     {% for item in site.data.nav %}
@@ -95,28 +95,78 @@
       function closeMenu() {
         if (!overlay) return;
         overlay.classList.remove("open");
+        overlay.setAttribute("aria-hidden", "true");
         if (openBtn) openBtn.setAttribute("aria-expanded", "false");
         document.documentElement.style.overflow = "";
       }
       if (openBtn && overlay) {
         openBtn.addEventListener("click", function () {
           overlay.classList.add("open");
+          overlay.setAttribute("aria-hidden", "false");
           openBtn.setAttribute("aria-expanded", "true");
           document.documentElement.style.overflow = "hidden";
+        });
+        overlay.querySelectorAll("a").forEach(function (link) {
+          link.addEventListener("click", closeMenu);
         });
       }
       if (closeBtn) closeBtn.addEventListener("click", closeMenu);
       document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeMenu(); });
 
-      // Smooth in-page anchor jumps with top-bar clearance
+      // Sticky "On this page" jump bar docking + active section highlight
+      var subNav = document.querySelector(".sub-nav-shell");
+      var jumpBar = document.querySelector(".jump-bar");
+      var jumpLinks = jumpBar ? Array.prototype.slice.call(jumpBar.querySelectorAll('a[href^="#"]')) : [];
+      var jumpTargets = jumpLinks.map(function (a) {
+        return { link: a, el: document.getElementById(a.getAttribute("href").slice(1)) };
+      }).filter(function (item) { return !!item.el; });
+
+      function getTopOffset() {
+        var navH = subNav ? subNav.getBoundingClientRect().height : 58;
+        var jumpH = jumpBar ? jumpBar.getBoundingClientRect().height : 0;
+        return navH + (jumpBar ? jumpH + 14 : 24);
+      }
+
+      function syncJumpBar() {
+        if (!jumpBar) return;
+        var navH = subNav ? Math.round(subNav.getBoundingClientRect().height) : 58;
+        var dockTop = Math.max(44, navH - 6);
+        jumpBar.style.top = dockTop + "px";
+        var rect = jumpBar.getBoundingClientRect();
+        var isStuck = rect.top <= dockTop + 2 && (window.scrollY || document.documentElement.scrollTop || 0) > 20;
+        jumpBar.classList.toggle("is-stuck", isStuck);
+
+        if (jumpTargets.length) {
+          var cutoff = dockTop + rect.height + 48;
+          var activeIdx = 0;
+          jumpTargets.forEach(function (item, idx) {
+            if (item.el.getBoundingClientRect().top <= cutoff) activeIdx = idx;
+          });
+          var scrollY = window.scrollY || document.documentElement.scrollTop || 0;
+          if (scrollY + window.innerHeight >= document.documentElement.scrollHeight - 24) {
+            activeIdx = jumpTargets.length - 1;
+          }
+          jumpTargets.forEach(function (item, idx) {
+            item.link.classList.toggle("is-active", idx === activeIdx);
+          });
+        }
+      }
+      if (jumpBar) {
+        window.addEventListener("scroll", syncJumpBar, { passive: true });
+        window.addEventListener("resize", syncJumpBar, { passive: true });
+        syncJumpBar();
+      }
+
+      // Smooth in-page anchor jumps with top-bar + docked jump-bar clearance
       document.querySelectorAll('main a[href^="#"]').forEach(function (a) {
         a.addEventListener("click", function (e) {
           var id = a.getAttribute("href").slice(1);
           var el = document.getElementById(id);
           if (!el) return;
           e.preventDefault();
-          var y = (window.scrollY || document.documentElement.scrollTop || 0) + el.getBoundingClientRect().top - 90;
+          var y = (window.scrollY || document.documentElement.scrollTop || 0) + el.getBoundingClientRect().top - getTopOffset();
           window.scrollTo({ top: Math.max(0, y), behavior: "smooth" });
+          if (history.replaceState) history.replaceState(null, "", "#" + id);
         });
       });
 
