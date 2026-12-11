@@ -301,95 +301,58 @@ a:focus-visible, button:focus-visible { outline: 1px solid var(--brass); outline
   display: inline-flex;
   flex-direction: column;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   flex-shrink: 0;
   padding: 4px 4px 2px;
   text-decoration: none;
-  color: rgba(236, 230, 218, 0.68);
+  color: rgba(236, 230, 218, 0.78);
   transition: opacity 0.85s ease, color 0.2s ease;
 }
 .hero-scroll-cue:hover {
   color: #FFFFFF;
 }
-.scroll-hairline {
-  position: relative;
+.hero-chevrons {
   display: block;
-  width: 1px;
-  height: 40px;
-  background: rgba(236, 230, 218, 0.22);
-  overflow: hidden;
+  overflow: visible;
 }
-.scroll-hairline::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: -18px;
-  width: 1px;
-  height: 18px;
-  background: linear-gradient(to bottom, transparent, var(--brass), var(--copper));
-  animation: hairlineDrop 2.4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+.hero-chevrons .chev {
+  opacity: 0.28;
+}
+.hero-chevrons .chev-1 {
+  animation: chevDownPulse 2.1s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+.hero-chevrons .chev-2 {
+  stroke: var(--brass);
+  animation: chevDownPulse 2.1s cubic-bezier(0.4, 0, 0.2, 1) 0.22s infinite;
+}
+.hero-chevrons .chev-up-bot {
+  animation: chevUpPulse 2.1s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+.hero-chevrons .chev-up-top {
+  stroke: var(--brass);
+  animation: chevUpPulse 2.1s cubic-bezier(0.4, 0, 0.2, 1) 0.22s infinite;
 }
 .hero-scroll-lbl {
-  font-size: 9.5px;
-  font-weight: 500;
+  font-size: 10px;
+  font-weight: 300;
   text-transform: uppercase;
-  letter-spacing: 0.22em;
-  padding-left: 0.22em;
+  letter-spacing: 0.24em;
+  padding-left: 0.24em;
+  color: rgba(236, 230, 218, 0.72);
 }
 
 .hero-swipe-cue {
   display: none;
   position: absolute;
   left: 50%;
-  bottom: max(20px, env(safe-area-inset-bottom));
+  bottom: max(22px, env(safe-area-inset-bottom));
   transform: translateX(-50%);
   z-index: 2;
   flex-direction: column;
   align-items: center;
   gap: 7px;
   text-decoration: none;
-  color: rgba(236, 230, 218, 0.66);
-}
-.swipe-track {
-  position: relative;
-  display: block;
-  width: 20px;
-  height: 30px;
-}
-.swipe-track::before {
-  content: "";
-  position: absolute;
-  left: 50%;
-  top: 4px;
-  bottom: 2px;
-  width: 1px;
-  transform: translateX(-50%);
-  background: linear-gradient(to top, rgba(236, 230, 218, 0.26), rgba(214, 180, 108, 0.06));
-}
-.swipe-dot {
-  position: absolute;
-  left: 50%;
-  bottom: 2px;
-  width: 5px;
-  height: 5px;
-  margin-left: -2.5px;
-  border-radius: 50%;
-  background: var(--brass);
-  box-shadow: 0 0 8px rgba(214, 180, 108, 0.65);
-  animation: swipeDotUp 2.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
-}
-.swipe-chevron {
-  position: absolute;
-  left: 50%;
-  top: 4px;
-  width: 7px;
-  height: 7px;
-  margin-left: -3.5px;
-  border-top: 1.25px solid var(--copper);
-  border-left: 1.25px solid var(--copper);
-  transform: rotate(45deg);
-  opacity: 0;
-  animation: swipeChevronUp 2.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  color: rgba(236, 230, 218, 0.78);
 }
 
 @keyframes pageReveal {
@@ -406,22 +369,15 @@ a:focus-visible, button:focus-visible { outline: 1px solid var(--brass); outline
   from { opacity: 0; }
   to { opacity: 1; }
 }
-@keyframes hairlineDrop {
-  0% { transform: translateY(0); opacity: 0; }
-  20% { opacity: 1; }
-  80% { transform: translateY(58px); opacity: 1; }
-  100% { transform: translateY(58px); opacity: 0; }
+@keyframes chevDownPulse {
+  0%, 100% { opacity: 0.24; transform: translateY(-2px); }
+  45% { opacity: 1; transform: translateY(2.5px); }
+  75% { opacity: 0.30; transform: translateY(3px); }
 }
-@keyframes swipeDotUp {
-  0% { transform: translateY(0) scale(0.75); opacity: 0; }
-  18% { opacity: 0.95; transform: translateY(0) scale(1); }
-  72% { transform: translateY(-22px) scale(0.85); opacity: 0.9; }
-  90%, 100% { transform: translateY(-24px) scale(0.6); opacity: 0; }
-}
-@keyframes swipeChevronUp {
-  0%, 38% { transform: translateY(5px) rotate(45deg); opacity: 0; }
-  66% { transform: translateY(0) rotate(45deg); opacity: 0.95; }
-  92%, 100% { transform: translateY(-3px) rotate(45deg); opacity: 0; }
+@keyframes chevUpPulse {
+  0%, 100% { opacity: 0.24; transform: translateY(2px); }
+  45% { opacity: 1; transform: translateY(-2.5px); }
+  75% { opacity: 0.30; transform: translateY(-3px); }
 }
 
 /* ==========================================================================

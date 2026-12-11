@@ -15,17 +15,20 @@ layout: home
       <p class="hero-home-role">Postdoctoral Researcher, Albert Einstein Institute, Potsdam</p>
     </div>
     <a href="#about" class="hero-scroll-cue hero-idle-hint" aria-label="Scroll down to About">
-      <span class="scroll-hairline" aria-hidden="true"></span>
+      <svg class="hero-chevrons" width="28" height="22" viewBox="0 0 28 22" fill="none" aria-hidden="true">
+        <path class="chev chev-1" d="M4 5 L14 12.5 L24 5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+        <path class="chev chev-2" d="M4 12.5 L14 20 L24 12.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
       <span class="hero-scroll-lbl">Scroll</span>
     </a>
   </div>
 
   <a href="#about" class="hero-swipe-cue hero-idle-hint" aria-label="Swipe up to About">
-    <span class="swipe-track" aria-hidden="true">
-      <span class="swipe-chevron"></span>
-      <span class="swipe-dot"></span>
-    </span>
-    <span class="hero-scroll-lbl">Swipe</span>
+    <svg class="hero-chevrons" width="28" height="22" viewBox="0 0 28 22" fill="none" aria-hidden="true">
+      <path class="chev chev-up-top" d="M4 10.5 L14 3 L24 10.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+      <path class="chev chev-up-bot" d="M4 18 L14 10.5 L24 18" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <span class="hero-scroll-lbl">Swipe Up</span>
   </a>
 </section>
 
