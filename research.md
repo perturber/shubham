@@ -27,11 +27,16 @@ mathjax: true
     <p>A major focus of my work is <strong>extreme-mass-ratio inspirals (EMRIs)</strong>, where a stellar-mass compact object spirals into a massive black hole (<a href="https://arxiv.org/abs/2402.07571" class="obs-link-brass">LISA Definition Study Report</a>). EMRI signals remain in the LISA band for months to years and complete \(\sim 10^5\) orbital cycles, letting us map the spacetime around massive black holes and test General Relativity with extraordinary precision.</p>
 
     <figure class="plate-block">
-      <div class="plate-head"><span>Media 01 · Late-stage EMRI animation</span><span>Steve Drasco, AEI Potsdam</span></div>
-      <div class="video-container">
-        <iframe src="https://www.youtube-nocookie.com/embed/WPvkzSvgHvc" title="Animation of an extreme-mass-ratio inspiral" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe>
+      <div class="plate-head">
+        <span>Media 01 · Equatorial Kerr orbits — EMRI vs. IMRI</span>
+        <a href="https://github.com/bleather/FEWview" class="obs-link-brass">FEWView ↗</a>
       </div>
-      <figcaption class="plate-caption">Animation of a late-stage extreme-mass-ratio inspiral. Credit: <a href="https://www.youtube.com/watch?v=WPvkzSvgHvc" class="obs-link-brass">Steve Drasco, AEI Potsdam</a>.</figcaption>
+      <div class="video-container">
+        <video controls playsinline muted loop preload="metadata" poster="{{ site.baseurl }}/assets/media/emri_imri_orbits_poster.png">
+          <source src="{{ site.baseurl }}/assets/media/emri_imri_orbits.mp4" type="video/mp4">
+        </video>
+      </div>
+      <figcaption class="plate-caption">Side-by-side equatorial Kerr inspirals around a spinning massive black hole (\(M = 10^6\,M_\odot\), \(a = 0.9\)), contrasting an <strong>EMRI</strong> (\(\mu = 10\,M_\odot\), \(\sim 4.1 \times 10^4\) orbits over \(1.2\;\mathrm{yr}\), left) with an <strong>IMRI</strong> (\(\mu = 10^4\,M_\odot\), \(\sim 40\) orbits over \(10.5\;\mathrm{hr}\), right). Visualized with <a href="https://github.com/bleather/FEWview" class="obs-link-brass">FEWView</a> and <a href="https://github.com/BlackHolePerturbationToolkit/FastEMRIWaveforms" class="obs-link-brass">FastEMRIWaveforms</a>.</figcaption>
     </figure>
   </section>
 
