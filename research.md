@@ -39,8 +39,8 @@ mathjax: true
     <h2>Systematic Biases &amp; Robust Inference</h2>
 
     <figure class="plate-block">
-      <div class="plate-head"><span>Fig. 1 · Bias-Corrected Importance Sampling</span><a href="https://arxiv.org/abs/2503.01120" class="obs-link-brass">arXiv:2503.01120 ↗</a></div>
-      <img src="{{ site.baseurl }}/assets/graded/bias-desktop.png" width="1200" height="600" alt="Waveform manifold projection and bias-corrected importance sampling ladder" loading="lazy">
+      <div class="plate-head"><span>Fig. 1 · Bias-Corrected Importance Sampling</span><a href="https://arxiv.org/abs/2503.01120" class="obs-link-brass">Link ↗</a></div>
+      <img class="plate-bias" src="{{ site.baseurl }}/assets/graded/bias-desktop.png" width="1200" height="600" alt="Waveform manifold projection and bias-corrected importance sampling ladder" loading="lazy">
       <figcaption class="plate-caption">Left: a vacuum-GR fit lands biased on \(\varphi_0\) away from the true signal \(h(\psi_s, \varphi_s)\). Right: importance sampling along shifted manifolds \(\varphi_0 \to \varphi_4\) recovers unbiased beyond-GR and environmental parameters cheaply (<a href="https://arxiv.org/abs/2503.01120" class="obs-link-brass">Kejriwal et al. 2025</a>).</figcaption>
     </figure>
 
@@ -53,12 +53,12 @@ mathjax: true
     <h2>Multimessenger EMRIs &amp; Quasi-Periodic Eruptions</h2>
 
     <figure class="plate-block">
-      <div class="plate-head"><span>Fig. 2 · Disk-piercing EMRI &amp; eRO-QPE2 light curve</span><a href="https://arxiv.org/abs/2404.00941" class="obs-link-brass">arXiv:2404.00941 ↗</a></div>
+      <div class="plate-head"><span>Fig. 2 · Disk-piercing EMRI &amp; eRO-QPE2 light curve</span><a href="https://arxiv.org/abs/2404.00941" class="obs-link-brass">Link ↗</a></div>
       <div class="plate-diptych-top">
-        <img src="{{ site.baseurl }}/assets/graded/em-dark.png" width="680" height="544" alt="Schematic of an EMRI piercing an accretion disk" loading="lazy">
+        <img class="plate-em" src="{{ site.baseurl }}/assets/graded/em-dark.png" width="680" height="544" alt="Schematic of an EMRI piercing an accretion disk" loading="lazy">
         <p class="plate-caption" style="margin-top:0;">An inclined EMRI evolving inside a matter-rich accretion disk (from <a href="https://arxiv.org/abs/2404.00941" class="obs-link-brass">Kejriwal et al. 2024</a>, courtesy of Vojtěch Witzany). Repeated disk crossings can drive hour-scale soft X-ray flares like those observed in eRO-QPE2 below (August 2020 XMM-Newton observation, from <a href="https://arxiv.org/abs/2411.00289" class="obs-link-brass">Pasham, Kejriwal et al. 2024</a>, courtesy of Dheeraj R. Pasham).</p>
       </div>
-      <img src="{{ site.baseurl }}/assets/graded/qpe-dark.png" width="1200" height="474" alt="X-ray light curve of eRO-QPE2" loading="lazy">
+      <img class="plate-qpe" src="{{ site.baseurl }}/assets/graded/qpe-dark.png" width="1200" height="474" alt="X-ray light curve of eRO-QPE2" loading="lazy">
     </figure>
 
     <p>Quasi-periodic eruptions (QPEs) are repeating soft X-ray flares with periods of hours (\(\sim 10^{-4}\) Hz) that are emerging as possible electromagnetic counterparts of EMRIs embedded in accretion disks; see e.g. <a href="https://arxiv.org/abs/2303.16231" class="obs-link-brass">Linial &amp; Metzger (2023)</a>. We studied the prospect of observing the same EMRI in X-rays and in gravitational waves (<a href="https://arxiv.org/abs/2404.00941" class="obs-link-brass">Kejriwal et al. 2024</a>), and analyzed the quasi-periodic oscillation source RE J1034+396, which may host an orbiting compact object of \(\approx 47\,M_\odot\) with a \(\approx 25\%\) chance of detection by LISA.</p>
@@ -71,7 +71,7 @@ mathjax: true
 
     <figure class="plate-block">
       <div class="plate-head"><span>Fig. 3 · StableEMRIFisher (4×4 sub-corner · click to view full 14D plot)</span><a href="https://github.com/perturber/StableEMRIFisher" class="obs-link-brass">GitHub ↗</a></div>
-      <img id="sef-preview" class="plate-zoomable" src="{{ site.baseurl }}/assets/graded/sef-crop-dark.png" width="720" height="706" alt="4x4 MCMC vs Fisher Matrix posterior corner plot" loading="lazy" style="max-height:420px;margin:0 auto;">
+      <img id="sef-preview" class="plate-zoomable plate-sef" src="{{ site.baseurl }}/assets/graded/sef-crop-dark.png" width="720" height="706" alt="4x4 MCMC vs Fisher Matrix posterior corner plot" loading="lazy">
       <figcaption class="plate-caption" style="text-align:center;">
         <span class="swatch" style="border-color:var(--steel)"></span>MCMC
         <span class="swatch" style="border-color:var(--copper);margin-left:10px"></span>Fisher · Fast GPU parameter-estimation forecasts built on <em>FastEMRIWaveforms</em>.
@@ -88,7 +88,7 @@ mathjax: true
 <div class="lightbox" id="sef-lightbox" role="dialog" aria-modal="true" aria-label="Full 14D StableEMRIFisher corner plot">
   <button type="button" class="lb-btn lb-close" id="sef-close" aria-label="Close">✕</button>
   <figure class="lightbox-figure">
-    <img src="{{ site.baseurl }}/assets/SEF.png" alt="Full 14-parameter MCMC vs Fisher Matrix corner plot" style="background:#F3EFE8;padding:12px;">
+    <img class="lightbox-sef-img" src="{{ site.baseurl }}/assets/SEF.png" alt="Full 14-parameter MCMC vs Fisher Matrix corner plot">
     <figcaption>Full 14-parameter EMRI Fisher Matrix vs. MCMC comparison from StableEMRIFisher.</figcaption>
   </figure>
 </div>

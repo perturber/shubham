@@ -118,7 +118,7 @@ layout: home
       <article class="res-theme">
         <div class="res-fig-5">
           <img class="res-fig-bias" src="{{ site.baseurl }}/assets/graded/bias-stacked.png" width="640" height="1320" alt="Stacked waveform manifolds from Bias-Corrected Importance Sampling" loading="lazy">
-          <div class="fig-caption">Fig. 1 · Waveform manifold reweighting (<a href="https://arxiv.org/abs/2503.01120" class="obs-link-brass">arXiv:2503.01120</a>)</div>
+          <div class="fig-caption">Fig. 1 · Waveform manifold reweighting (<a href="https://arxiv.org/abs/2503.01120" class="obs-link-brass">Kejriwal et al. 2025</a>)</div>
         </div>
         <div class="res-txt-7">
           <h3>Systematic Biases &amp; Robust Inference</h3>
@@ -128,15 +128,15 @@ layout: home
             <ul>
               <li>
                 <span><strong>SPLIT:</strong> Loosely-coherent inference of long-inspiral GW sources · <em>PRD (2026)</em></span>
-                <a href="https://arxiv.org/abs/2606.13728" class="obs-link-brass tnum">2606.13728 ↗</a>
+                <a href="https://arxiv.org/abs/2606.13728" class="obs-link-brass">Link ↗</a>
               </li>
               <li>
                 <span><strong>Bias-Corrected Importance Sampling</strong> for beyond vacuum-GR effects · <em>PRD (2025)</em></span>
-                <a href="https://arxiv.org/abs/2503.01120" class="obs-link-brass tnum">2503.01120 ↗</a>
+                <a href="https://arxiv.org/abs/2503.01120" class="obs-link-brass">Link ↗</a>
               </li>
               <li>
                 <span><strong>Impact of Correlations</strong> on modeling &amp; inference of beyond vacuum-GR EMRIs · <em>PRD (2024)</em></span>
-                <a href="https://arxiv.org/abs/2312.13028" class="obs-link-brass tnum">2312.13028 ↗</a>
+                <a href="https://arxiv.org/abs/2312.13028" class="obs-link-brass">Link ↗</a>
               </li>
             </ul>
           </div>
@@ -157,15 +157,15 @@ layout: home
             <ul>
               <li>
                 <span><strong>Repeating Nuclear Transients</strong> as candidate EM counterparts of LISA EMRIs · <em>MNRAS (2024)</em></span>
-                <a href="https://arxiv.org/abs/2404.00941" class="obs-link-brass tnum">2404.00941 ↗</a>
+                <a href="https://arxiv.org/abs/2404.00941" class="obs-link-brass">Link ↗</a>
               </li>
               <li>
                 <span><strong>Alive and Strongly Kicking:</strong> Stable X-ray QPEs from eRO-QPE2 over 3.5 years · <em>Preprint (2024)</em></span>
-                <a href="https://arxiv.org/abs/2411.00289" class="obs-link-brass tnum">2411.00289 ↗</a>
+                <a href="https://arxiv.org/abs/2411.00289" class="obs-link-brass">Link ↗</a>
               </li>
               <li>
                 <span><strong>EMRI/MBH parameter estimation</strong> using QPE timings · <em>ApJ (2025)</em></span>
-                <a href="https://iopscience.iop.org/article/10.3847/1538-4357/ae003b" class="obs-link-brass">ApJ ↗</a>
+                <a href="https://iopscience.iop.org/article/10.3847/1538-4357/ae003b" class="obs-link-brass">Link ↗</a>
               </li>
             </ul>
           </div>
@@ -208,46 +208,46 @@ layout: home
             <td class="col-yr">2026</td>
             <td><span class="col-title">SPLIT: Loosely-coherent inference of long-inspiral gravitational-wave sources for robustness against modeling and data outliers</span><span class="col-authors"><strong>S. Kejriwal</strong></span></td>
             <td class="col-venue">Phys. Rev. D</td>
-            <td class="col-links"><a href="https://arxiv.org/abs/2606.13728" class="obs-link-brass">2606.13728 ↗</a></td>
+            <td class="col-links"><a href="https://arxiv.org/abs/2606.13728" class="obs-link-brass">arXiv ↗</a></td>
           </tr>
           <tr>
             <td class="col-no">02</td>
             <td class="col-yr">2025</td>
             <td><span class="col-title">Hierarchical modeling of gravitational-wave populations for disentangling environmental and modified-gravity effects</span><span class="col-authors"><strong>S. Kejriwal</strong>, E. Barausse, A. J. K. Chua</span></td>
             <td class="col-venue">Phys. Rev. D</td>
-            <td class="col-links"><a href="https://arxiv.org/abs/2510.17398" class="obs-link-brass">2510.17398 ↗</a></td>
+            <td class="col-links"><a href="https://arxiv.org/abs/2510.17398" class="obs-link-brass">arXiv ↗</a></td>
           </tr>
           <tr>
             <td class="col-no">03</td>
             <td class="col-yr">2025</td>
             <td><span class="col-title">Bias-Corrected Importance Sampling for Inferring Beyond Vacuum-GR Effects in Gravitational Wave Sources</span><span class="col-authors"><strong>S. Kejriwal</strong>, F. Duque, A. J. K. Chua, J. Gair</span></td>
             <td class="col-venue">Phys. Rev. D</td>
-            <td class="col-links"><a href="https://arxiv.org/abs/2503.01120" class="obs-link-brass">2503.01120 ↗</a></td>
+            <td class="col-links"><a href="https://arxiv.org/abs/2503.01120" class="obs-link-brass">arXiv ↗</a></td>
           </tr>
           <tr>
             <td class="col-no">04</td>
             <td class="col-yr">2024</td>
             <td><span class="col-title">Repeating Nuclear Transients as Candidate Electromagnetic Counterparts of LISA Extreme Mass Ratio Inspirals</span><span class="col-authors"><strong>S. Kejriwal</strong>, V. Witzany, M. Zajaček, D. R. Pasham, A. J. K. Chua</span></td>
             <td class="col-venue">MNRAS</td>
-            <td class="col-links"><a href="https://arxiv.org/abs/2404.00941" class="obs-link-brass">2404.00941 ↗</a></td>
+            <td class="col-links"><a href="https://arxiv.org/abs/2404.00941" class="obs-link-brass">arXiv ↗</a></td>
           </tr>
           <tr>
             <td class="col-no">05</td>
             <td class="col-yr">2024</td>
             <td><span class="col-title">Impact of Correlations on the Modeling and Inference of Beyond Vacuum-GR Effects in Extreme-Mass-Ratio Inspirals</span><span class="col-authors"><strong>S. Kejriwal</strong>, L. Speri, A. J. K. Chua</span></td>
             <td class="col-venue">Phys. Rev. D</td>
-            <td class="col-links"><a href="https://arxiv.org/abs/2312.13028" class="obs-link-brass">2312.13028 ↗</a></td>
+            <td class="col-links"><a href="https://arxiv.org/abs/2312.13028" class="obs-link-brass">arXiv ↗</a></td>
           </tr>
         </tbody>
       </table>
     </div>
 
     <div class="pub-mobile-list">
-      <div class="pub-mobile-item"><div class="pub-mobile-top"><span class="col-no">01 · 2026</span><a href="https://arxiv.org/abs/2606.13728" class="obs-link-brass">2606.13728 ↗</a></div><div class="pub-mobile-title">SPLIT: Loosely-coherent inference of long-inspiral gravitational-wave sources for robustness against modeling and data outliers</div><div class="pub-mobile-meta">S. Kejriwal · <em>Phys. Rev. D</em></div></div>
-      <div class="pub-mobile-item"><div class="pub-mobile-top"><span class="col-no">02 · 2025</span><a href="https://arxiv.org/abs/2510.17398" class="obs-link-brass">2510.17398 ↗</a></div><div class="pub-mobile-title">Hierarchical modeling of gravitational-wave populations for disentangling environmental and modified-gravity effects</div><div class="pub-mobile-meta">S. Kejriwal, E. Barausse, A. J. K. Chua · <em>Phys. Rev. D</em></div></div>
-      <div class="pub-mobile-item"><div class="pub-mobile-top"><span class="col-no">03 · 2025</span><a href="https://arxiv.org/abs/2503.01120" class="obs-link-brass">2503.01120 ↗</a></div><div class="pub-mobile-title">Bias-Corrected Importance Sampling for Inferring Beyond Vacuum-GR Effects in Gravitational Wave Sources</div><div class="pub-mobile-meta">S. Kejriwal, F. Duque, A. J. K. Chua, J. Gair · <em>Phys. Rev. D</em></div></div>
-      <div class="pub-mobile-item"><div class="pub-mobile-top"><span class="col-no">04 · 2024</span><a href="https://arxiv.org/abs/2404.00941" class="obs-link-brass">2404.00941 ↗</a></div><div class="pub-mobile-title">Repeating Nuclear Transients as Candidate Electromagnetic Counterparts of LISA Extreme Mass Ratio Inspirals</div><div class="pub-mobile-meta">S. Kejriwal, V. Witzany, et al. · <em>MNRAS</em></div></div>
-      <div class="pub-mobile-item"><div class="pub-mobile-top"><span class="col-no">05 · 2024</span><a href="https://arxiv.org/abs/2312.13028" class="obs-link-brass">2312.13028 ↗</a></div><div class="pub-mobile-title">Impact of Correlations on the Modeling and Inference of Beyond Vacuum-GR Effects in Extreme-Mass-Ratio Inspirals</div><div class="pub-mobile-meta">S. Kejriwal, L. Speri, A. J. K. Chua · <em>Phys. Rev. D</em></div></div>
+      <div class="pub-mobile-item"><div class="pub-mobile-top"><span class="col-no">01 · 2026</span><a href="https://arxiv.org/abs/2606.13728" class="obs-link-brass">arXiv ↗</a></div><div class="pub-mobile-title">SPLIT: Loosely-coherent inference of long-inspiral gravitational-wave sources for robustness against modeling and data outliers</div><div class="pub-mobile-meta">S. Kejriwal · <em>Phys. Rev. D</em></div></div>
+      <div class="pub-mobile-item"><div class="pub-mobile-top"><span class="col-no">02 · 2025</span><a href="https://arxiv.org/abs/2510.17398" class="obs-link-brass">arXiv ↗</a></div><div class="pub-mobile-title">Hierarchical modeling of gravitational-wave populations for disentangling environmental and modified-gravity effects</div><div class="pub-mobile-meta">S. Kejriwal, E. Barausse, A. J. K. Chua · <em>Phys. Rev. D</em></div></div>
+      <div class="pub-mobile-item"><div class="pub-mobile-top"><span class="col-no">03 · 2025</span><a href="https://arxiv.org/abs/2503.01120" class="obs-link-brass">arXiv ↗</a></div><div class="pub-mobile-title">Bias-Corrected Importance Sampling for Inferring Beyond Vacuum-GR Effects in Gravitational Wave Sources</div><div class="pub-mobile-meta">S. Kejriwal, F. Duque, A. J. K. Chua, J. Gair · <em>Phys. Rev. D</em></div></div>
+      <div class="pub-mobile-item"><div class="pub-mobile-top"><span class="col-no">04 · 2024</span><a href="https://arxiv.org/abs/2404.00941" class="obs-link-brass">arXiv ↗</a></div><div class="pub-mobile-title">Repeating Nuclear Transients as Candidate Electromagnetic Counterparts of LISA Extreme Mass Ratio Inspirals</div><div class="pub-mobile-meta">S. Kejriwal, V. Witzany, et al. · <em>MNRAS</em></div></div>
+      <div class="pub-mobile-item"><div class="pub-mobile-top"><span class="col-no">05 · 2024</span><a href="https://arxiv.org/abs/2312.13028" class="obs-link-brass">arXiv ↗</a></div><div class="pub-mobile-title">Impact of Correlations on the Modeling and Inference of Beyond Vacuum-GR Effects in Extreme-Mass-Ratio Inspirals</div><div class="pub-mobile-meta">S. Kejriwal, L. Speri, A. J. K. Chua · <em>Phys. Rev. D</em></div></div>
     </div>
   </div>
 </section>
@@ -312,6 +312,7 @@ layout: home
       <a href="{{ site.baseurl }}/about/" class="know-link"><span>About</span><span class="arr">→</span></a>
       <a href="{{ site.baseurl }}/contact/" class="know-link know-contact"><span>Contact</span><span class="arr">→</span></a>
       <a href="{{ site.baseurl }}/assets/Shubham_Kejriwal_CV.pdf" target="_blank" rel="noopener" class="know-link know-cv"><span>Curriculum Vitae</span><span class="arr">↗</span></a>
+      <a href="https://github.com/perturber" target="_blank" rel="noopener" class="know-link"><span>GitHub</span><span class="arr">↗</span></a>
     </div>
 
     <footer class="home-footer">

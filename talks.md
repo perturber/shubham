@@ -27,7 +27,7 @@ permalink: /talks/
     <li><span class="talk-date muted">Jan 2025</span><span class="talk-title">245th American Astronomical Society Meeting, Special Session on Repeating Transients <span class="talk-note">(invited review talk, declined)</span></span><span class="talk-place">Washington D.C., USA</span></li>
     <li><span class="talk-date">Jul 2024</span><span class="talk-title">LISA Meeting</span><span class="talk-place">Albert Einstein Institute, Potsdam</span></li>
     <li><span class="talk-date muted">Jul 2024</span><span class="talk-title">17th Marcel Grossmann Meeting (MGXVII) <span class="talk-note">(declined)</span></span><span class="talk-place">‘Gabriele d’Annunzio’ University, Italy</span></li>
-    <li><span class="talk-date">Apr 2024</span><span class="talk-title"><a href="https://www.caltech.edu/campus-life-events/calendar/ligo-seminar-86" class="obs-link">LIGO Seminar ↗</a></span><span class="talk-place">Caltech, California, USA</span></li>
+    <li><span class="talk-date">Apr 2024</span><span class="talk-title"><a href="https://www.caltech.edu/campus-life-events/calendar/ligo-seminar-86" class="obs-link-brass">LIGO Seminar ↗</a></span><span class="talk-place">Caltech, California, USA</span></li>
     <li><span class="talk-date">Jan 2024</span><span class="talk-title">Gravity Theory Group Seminar <span class="talk-note">(remote)</span></span><span class="talk-place">UIUC, USA</span></li>
   </ul>
 </section>

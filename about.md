@@ -13,7 +13,7 @@ permalink: /about/
 
 <div class="about-sub-grid">
   <div>
-    <div class="offset-frame" style="max-width:270px;">
+    <div class="offset-frame about-sub-portrait">
       <img src="{{ site.baseurl }}/assets/profile_headshot.jpg" width="620" height="826" alt="Portrait of Shubham Kejriwal">
     </div>
   </div>
@@ -77,12 +77,12 @@ permalink: /about/
   <p class="beyond-intro" style="margin-bottom:28px;">When I’m not working, I sometimes <a href="https://www.youtube.com/@ShubhamKejriwal" class="obs-link-brass">vlog</a>. I love travelling and trying different cuisines, within the limits of being vegetarian. I’m a big Formula One fan. I enjoy both trekking and swimming, so I’m a mountain <em>and</em> a beach person.</p>
 
   <div class="gallery-grid" id="about-gallery">
-    <figure class="lb-item"><div class="travel-shot"><img src="{{ site.baseurl }}/assets/icecave.jpg" alt="Inside an ice cave" loading="lazy"></div><figcaption class="travel-cap">Ice cave on Katla Glacier, Iceland</figcaption></figure>
-    <figure class="lb-item"><div class="travel-shot"><img src="{{ site.baseurl }}/assets/swissalps.jpg" alt="The Alps seen from Mt. Pilatus" loading="lazy"></div><figcaption class="travel-cap">The Alps from Mt. Pilatus, Switzerland</figcaption></figure>
-    <figure class="lb-item"><div class="travel-shot"><img src="{{ site.baseurl }}/assets/joshuatree.jpg" alt="Night sky over Joshua Tree" loading="lazy"></div><figcaption class="travel-cap">Night sky, Joshua Tree, USA</figcaption></figure>
-    <figure class="lb-item"><div class="travel-shot"><img src="{{ site.baseurl }}/assets/mtbromo.jpg" alt="Mt. Bromo" loading="lazy"></div><figcaption class="travel-cap">Mt. Bromo, Indonesia</figcaption></figure>
-    <figure class="lb-item"><div class="travel-shot"><img src="{{ site.baseurl }}/assets/bambooforestjapan.jpg" alt="Bamboo forest" loading="lazy"></div><figcaption class="travel-cap">Bamboo forest near Kyoto, Japan</figcaption></figure>
-    <figure class="lb-item"><div class="travel-shot"><img src="{{ site.baseurl }}/assets/krabi.jpg" alt="Ao Nang beach" loading="lazy"></div><figcaption class="travel-cap">Ao Nang Beach, Krabi, Thailand</figcaption></figure>
+    <figure class="lb-item"><div class="travel-shot"><img src="{{ site.baseurl }}/assets/icecave.jpg" width="1600" height="1200" alt="Inside an ice cave" loading="lazy"></div><figcaption class="travel-cap">Ice cave on Katla Glacier, Iceland</figcaption></figure>
+    <figure class="lb-item"><div class="travel-shot"><img src="{{ site.baseurl }}/assets/swissalps.jpg" width="1600" height="1200" alt="The Alps seen from Mt. Pilatus" loading="lazy"></div><figcaption class="travel-cap">The Alps from Mt. Pilatus, Switzerland</figcaption></figure>
+    <figure class="lb-item"><div class="travel-shot"><img src="{{ site.baseurl }}/assets/joshuatree.jpg" width="1600" height="975" alt="Night sky over Joshua Tree" loading="lazy"></div><figcaption class="travel-cap">Night sky, Joshua Tree, USA</figcaption></figure>
+    <figure class="lb-item"><div class="travel-shot"><img src="{{ site.baseurl }}/assets/mtbromo.jpg" width="1600" height="1200" alt="Mt. Bromo" loading="lazy"></div><figcaption class="travel-cap">Mt. Bromo, Indonesia</figcaption></figure>
+    <figure class="lb-item"><div class="travel-shot"><img src="{{ site.baseurl }}/assets/bambooforestjapan.jpg" width="1600" height="1200" alt="Bamboo forest" loading="lazy"></div><figcaption class="travel-cap">Bamboo forest near Kyoto, Japan</figcaption></figure>
+    <figure class="lb-item"><div class="travel-shot"><img src="{{ site.baseurl }}/assets/krabi.jpg" width="1600" height="1200" alt="Ao Nang beach" loading="lazy"></div><figcaption class="travel-cap">Ao Nang Beach, Krabi, Thailand</figcaption></figure>
   </div>
 </section>
 
